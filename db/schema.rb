@@ -220,6 +220,7 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_120000) do
     t.datetime "updated_at", null: false
     t.string "volunteer_address"
     t.boolean "want_driving_reimbursement", default: false
+    t.date "occurred_on"
     t.index ["casa_case_id"], name: "index_case_contacts_on_casa_case_id"
     t.index ["creator_id"], name: "index_case_contacts_on_creator_id"
     t.check_constraint "miles_driven IS NOT NULL OR NOT want_driving_reimbursement", name: "want_driving_reimbursement_only_when_miles_driven"
@@ -309,6 +310,8 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_120000) do
     t.bigint "hearing_type_id"
     t.bigint "judge_id"
     t.datetime "updated_at", null: false
+    t.date "date_on"
+    t.date "court_report_due_on"
     t.index ["casa_case_id"], name: "index_court_dates_on_casa_case_id"
   end
 
@@ -456,6 +459,7 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_120000) do
     t.datetime "occurred_at", precision: nil, null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.date "occurred_on"
     t.index ["user_id", "occurred_at"], name: "index_learning_hours_on_user_id_and_occurred_at"
     t.index ["user_id"], name: "index_learning_hours_on_user_id"
   end
@@ -530,6 +534,7 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_120000) do
     t.text "notes"
     t.datetime "occurred_at", precision: nil
     t.datetime "updated_at", null: false
+    t.date "occurred_on"
   end
 
   create_table "patch_note_groups", force: :cascade do |t|
