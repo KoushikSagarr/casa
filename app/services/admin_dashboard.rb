@@ -35,9 +35,9 @@ class AdminDashboard
   def next_court_dates
     @next_court_dates ||= CourtDate
       .where(casa_case_id: needs_attention.map(&:id))
-      .where(date: Date.current..)
+      .where(date_on: Date.current..)
       .group(:casa_case_id)
-      .minimum(:date)
+      .minimum(:date_on)
   end
 
   def empty?

@@ -163,7 +163,7 @@ class CasaCasesController < ApplicationController
       when "status" then "casa_cases.active"
       when "transition" then "casa_cases.birth_month_year_youth"
       when "next_court_date"
-        "(SELECT MIN(court_dates.date) FROM court_dates WHERE court_dates.casa_case_id = casa_cases.id AND court_dates.date >= #{today})"
+        "(SELECT MIN(court_dates.date_on) FROM court_dates WHERE court_dates.casa_case_id = casa_cases.id AND court_dates.date_on >= #{today})"
       when "assigned"
         "(SELECT MIN(users.display_name) FROM case_assignments JOIN users ON users.id = case_assignments.volunteer_id WHERE case_assignments.casa_case_id = casa_cases.id AND case_assignments.active)"
       else "casa_cases.case_number"

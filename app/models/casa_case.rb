@@ -84,7 +84,7 @@ class CasaCase < ApplicationRecord
 
   scope :due_date_passed, -> {
     # No more future court dates
-    where.not(id: CourtDate.where("date >= ?", Date.today).pluck(:casa_case_id))
+    where.not(id: CourtDate.where("date_on >= ?", Date.current).select(:casa_case_id))
   }
 
   scope :is_transitioned, -> {
@@ -152,15 +152,15 @@ class CasaCase < ApplicationRecord
   # includes(:court_dates) actually take effect -- a scoped where/order on the association always
   # issues its own query and silently defeats the preload.
   def next_court_date
-    return court_dates.select { |court_date| court_date.date >= Date.today }.min_by(&:date) if court_dates.loaded?
+    return court_dates.select { |court_date| court_date.date_on && court_date.date_on >= Date.current }.min_by { |cd| [cd.date_on, cd.id || 0] } if court_dates.loaded?
 
-    court_dates.where("date >= ?", Date.today).order(:date).first
+    court_dates.where("date_on >= ?", Date.current).order(:date_on, :id).first
   end
 
   def most_recent_past_court_date
-    return court_dates.select { |court_date| court_date.date < Date.today }.max_by(&:date) if court_dates.loaded?
+    return court_dates.select { |court_date| court_date.date_on && court_date.date_on < Date.current }.max_by { |cd| [cd.date_on, cd.id || 0] } if court_dates.loaded?
 
-    court_dates.where("date < ?", Date.today).order(:date).last
+    court_dates.where("date_on < ?", Date.current).order(:date_on, :id).last
   end
 
   # Where a court report's window starts: the last hearing, because that is the point the next report
@@ -168,11 +168,11 @@ class CasaCase < ApplicationRecord
   # opened in CASA -- never "today", which is an empty window and the whole report's worth of contacts
   # silently left out.
   def court_report_default_start_date
-    (most_recent_past_court_date&.date || created_at).to_date
+    most_recent_past_court_date&.date_on || created_at.to_date
   end
 
   def formatted_latest_court_date
-    most_recent = most_recent_past_court_date&.date&.in_time_zone || Time.zone.now
+    most_recent = most_recent_past_court_date&.date_on || Time.zone.today
 
     most_recent.strftime(::DateHelper::RUBY_MONTH_DAY_YEAR_FORMAT)
   end

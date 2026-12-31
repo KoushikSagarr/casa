@@ -26,7 +26,7 @@ class CourtDate < ApplicationRecord
   before_save :set_court_report_due_date
   before_save :sync_date_only_columns
 
-  scope :ordered_ascending, -> { order("date asc") }
+  scope :ordered_ascending, -> { order(date_on: :asc) }
 
   # get reports associated with the case this belongs to before this court date but after the court date before this one
   # Newest first, and ORDERED: this returned an unordered relation, so the row order was whatever
@@ -34,12 +34,12 @@ class CourtDate < ApplicationRecord
   # exact sequence and failed intermittently in a full-suite run. A list of reports has a natural
   # order; say so once here rather than leave every caller to guess.
   def associated_reports
-    prev = casa_case.court_dates.where("date < ?", date).order(:date).last
+    prev = casa_case.court_dates.where("date_on < ?", date_on).order(:date_on).last
     reports =
       if prev
-        casa_case.court_reports.where("created_at > ?", prev.date).where("created_at < ?", date)
+        casa_case.court_reports.where("created_at > ?", prev.date_on).where("created_at < ?", date_on)
       else
-        casa_case.court_reports.where("created_at < ?", date)
+        casa_case.court_reports.where("created_at < ?", date_on)
       end
     reports.order(created_at: :desc)
   end
@@ -56,7 +56,7 @@ class CourtDate < ApplicationRecord
   end
 
   def display_name
-    "#{casa_case.case_number} - Court Date - #{I18n.l(date.to_date, format: :year_first)}"
+    "#{casa_case.case_number} - Court Date - #{I18n.l(date_on, format: :year_first)}"
   end
 
   private

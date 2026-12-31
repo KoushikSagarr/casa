@@ -26,7 +26,7 @@
         <dt class="<%= label %>">Case number:</dt>
         <dd class="mb-4 mt-1 text-sm"><%= link_to @casa_case.case_number, casa_case_path(@casa_case), class: "font-medium text-brand-600 hover:text-brand-700" %></dd>
         <dt class="<%= label %>">Court report due date:</dt>
-        <dd class="mb-4 mt-1 text-sm text-slate-800"><%= I18n.l(@court_date.court_report_due_date, format: :full, default: "None") %></dd>
+        <dd class="mb-4 mt-1 text-sm text-slate-800"><%= I18n.l(@court_date.court_report_due_on, format: :full, default: "None") %></dd>
         <dt class="<%= label %>">Judge:</dt>
         <dd class="mb-4 mt-1 text-sm text-slate-800"><%= @court_date.judge&.name || "None" %></dd>
         <dt class="<%= label %>">Hearing type:</dt>

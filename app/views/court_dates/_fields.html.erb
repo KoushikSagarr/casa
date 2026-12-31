@@ -16,7 +16,7 @@
   </div>
   <div>
     <%= form.label :court_report_due_date, "Add court report due date", class: label_class %>
-    <%= form.date_field :court_report_due_date, value: court_date.court_report_due_date&.to_date, class: input_class %>
+    <%= form.date_field :court_report_due_date, value: court_date.court_report_due_on, class: input_class %>
   </div>
   <div>
     <%= form.label :judge_id, "Judge", class: label_class %>
