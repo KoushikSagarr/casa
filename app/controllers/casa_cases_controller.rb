@@ -143,8 +143,10 @@ class CasaCasesController < ApplicationController
 
   def copy_court_orders
     authorize @casa_case, :update_court_orders?
-    current_organization.casa_cases.find_by!(case_number: params[:case_number_cp]).case_court_orders.each do |court_order|
+    source_case = policy_scope(current_organization.casa_cases).find_by!(case_number: params[:case_number_cp])
+    source_case.case_court_orders.each do |court_order|
       dup_court_order = court_order.dup
+      dup_court_order.court_date = nil # the source's court date belongs to the source case
       dup_court_order.save
       @casa_case.case_court_orders.append dup_court_order
     end
@@ -157,7 +159,8 @@ class CasaCasesController < ApplicationController
   # columns (next court date, assigned volunteer) use correlated subqueries; a secondary
   # sort by case number keeps pagination stable.
   def order_casa_cases(scope)
-    today = ActiveRecord::Base.connection.quote(Date.current)
+    cutoff = CasaCase.court_date_cutoff(current_organization)
+    today = ActiveRecord::Base.connection.quote(cutoff)
     clause =
       case @sort
       when "status" then "casa_cases.active"

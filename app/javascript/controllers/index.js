@@ -7,9 +7,6 @@ import { application } from "./application"
 import AddToCalendarController from "./add_to_calendar_controller"
 application.register("add-to-calendar", AddToCalendarController)
 
-import AlertController from "./alert_controller"
-application.register("alert", AlertController)
-
 import AutoDismissController from "./auto_dismiss_controller"
 application.register("auto-dismiss", AutoDismissController)
 
@@ -27,6 +24,9 @@ application.register("case-contact-form", CaseContactFormController)
 
 import ChartHoverController from "./chart_hover_controller"
 application.register("chart-hover", ChartHoverController)
+
+import CommunicationPreferenceController from "./communication_preference_controller"
+application.register("communication-preference", CommunicationPreferenceController)
 
 import ContactTopicsController from "./contact_topics_controller"
 application.register("contact-topics", ContactTopicsController)
